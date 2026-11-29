@@ -11,7 +11,7 @@
 
 
 typedef enum Mark {
-	unmakred = '.',
+	unmarked = '.',
 	marked_x = 'X',
 	marked_o = 'O'
 } Mark;
@@ -54,7 +54,7 @@ void initialize_board(char board[BOARD_SIZE][BOARD_SIZE])
 {
 	for (size_t i = 0; i < BOARD_SIZE; i++)
 		for (size_t j = 0; j < BOARD_SIZE; j++)
-			board[i][j] = (char) unmakred;
+			board[i][j] = (char) unmarked;
 }
 
 _Bool is_valid_board_input(const BoardInputData input)
@@ -106,7 +106,7 @@ WinState check_win_state(const char board[BOARD_SIZE][BOARD_SIZE], const PlayerD
 
 		for (size_t i = 0; i < BOARD_SIZE; i++)
 			for (size_t j = 0; j < BOARD_SIZE; j++)
-				if (board[i][j] == unmakred)
+				if (board[i][j] == unmarked)
 					is_draw = false;
 
 		if (is_draw)
@@ -220,7 +220,7 @@ void print_board(const char board[BOARD_SIZE][BOARD_SIZE])
 				print[pos_tl_i + 2][pos_tl_j + 1] = marked_o;
 				break;
 
-			case unmakred:
+			case unmarked:
 			default:
 				break;
 			}
@@ -244,13 +244,13 @@ void print_summary(const PlayerData player1, const PlayerData player2, const uns
 {
 	printf("Game Summary\n");
 	printf("============\n");
-	printf("- Total Match Played: %d\n", match_played);
+	printf("- Total Match(s) Played: %d\n", match_played);
 	printf(
-		"- %s's point:\n    - Win(s): %u\n    - Draw(s): %u\n    - Loss(s): %u\n    - Total point(s): %.1lf\n",
+		"- %s's point(s):\n    - Win(s): %u\n    - Draw(s): %u\n    - Loss(s): %u\n    - Total point(s): %.1lf\n",
 		player1.name, player1.wins, player1.draws, player1.losses, calculate_player_score(player1)
 	);
 	printf(
-		"- %s's point:\n    - Win(s): %u\n    - Draw(s): %u\n    - Loss(s): %u\n    - Total point(s): %.1lf\n",
+		"- %s's point(s):\n    - Win(s): %u\n    - Draw(s): %u\n    - Loss(s): %u\n    - Total point(s): %.1lf\n",
 		player2.name, player2.wins, player2.draws, player2.losses, calculate_player_score(player2)
 	);
 }
@@ -306,7 +306,7 @@ BoardInputData take_board_input(char board[BOARD_SIZE][BOARD_SIZE], const unsign
 			continue;
 		}
 
-		if (board[data.pos_row - 1][data.pos_col - 1] != unmakred)
+		if (board[data.pos_row - 1][data.pos_col - 1] != unmarked)
 		{
 			printf("This cell has been already marked.\nChoose a different one.\n");
 			continue;
