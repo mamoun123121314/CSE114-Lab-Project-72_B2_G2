@@ -244,7 +244,7 @@ void print_summary(const PlayerData player1, const PlayerData player2, const uns
 {
 	printf("Game Summary\n");
 	printf("============\n");
-	printf("- Total Match Played: %d\n", match_played);
+	printf("- Total Match Played: %u\n", match_played);
 	printf(
 		"- %s's point:\n    - Win(s): %u\n    - Draw(s): %u\n    - Loss(s): %u\n    - Total point(s): %.1lf\n",
 		player1.name, player1.wins, player1.draws, player1.losses, calculate_player_score(player1)
